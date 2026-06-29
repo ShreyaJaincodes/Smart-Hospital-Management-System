@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { FaHospital } from 'react-icons/fa';
+import { useAuth } from '../hooks/useAuth';
+import { Input } from '../components/ui/Input';
+import { Button } from '../components/ui/Button';
+
+export default function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/dashboard';
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !password) {
+      toast.error('Please fill in all fields');
+      return;
+    }
+    setLoading(true);
+    try {
+      await login(email, password);
+      toast.success('Welcome back!');
+      navigate(from, { replace: true });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Invalid credentials');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div>
+      <div className="mb-8 flex items-center gap-3 lg:hidden">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600">
+          <FaHospital className="h-5 w-5 text-white" />
+        </div>
+        <h1 className="text-xl font-bold text-slate-900 dark:text-white">MediCare</h1>
+      </div>
+
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Welcome back</h2>
+      <p className="mt-1 text-sm text-slate-500">Sign in to your hospital dashboard</p>
+
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <Input
+          id="email"
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="admin@hospital.com"
+          autoComplete="email"
+        />
+        <Input
+          id="password"
+          label="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="••••••••"
+          autoComplete="current-password"
+        />
+        <Button type="submit" className="w-full" size="lg" loading={loading}>
+          Sign In
+        </Button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-slate-500">
+        Don't have an account?{' '}
+        <Link to="/register" className="font-medium text-emerald-600 hover:text-emerald-700">
+          Create one
+        </Link>
+      </p>
+    </div>
+  );
+}

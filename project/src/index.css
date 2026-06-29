@@ -1,18 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply font-sans;
+  }
+
   * {
     scrollbar-width: thin;
-    scrollbar-color: theme('colors.gray.600') transparent;
+    scrollbar-color: theme('colors.slate.400') transparent;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
@@ -20,22 +28,23 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: theme('colors.gray.600');
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.gray.500');
+    @apply rounded-full bg-slate-300 dark:bg-slate-600;
   }
 }
 
-@layer components {
-  .animate-glitch {
-    animation: glitch 1s infinite;
+@layer utilities {
+  .animate-in {
+    animation: animate-in 0.2s ease-out;
   }
 
-  @keyframes glitch {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
+  @keyframes animate-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 }
