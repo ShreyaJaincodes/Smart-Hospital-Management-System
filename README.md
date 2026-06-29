@@ -149,55 +149,55 @@ npm run dev
 
 ## Login Page
 
-![Login](screenshots/log-in-page.png)
+![Login](project/screenshots/log-in-page.png)
 
 ---
 
 ## Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](project/screenshots/dashboard.png)
 
 ---
 
 ## Patient Monitoring
 
-![Monitoring](screenshots/monitoring-page.png)
+![Monitoring](project/screenshots/monitoring-page.png)
 
 ---
 
 ## Doctor Profile
 
-![Doctor](screenshots/doctor-profile.png)
+![Doctor](project/screenshots/doctor-profile.png)
 
 ---
 
 ## Patient Scanner
 
-![Scanner](screenshots/patient-scanner.png)
+![Scanner](project/screenshots/patient-scanner.png)
 
 ---
 
 ## Patient Kiosk
 
-![Kiosk](screenshots/patient-kiosk.png)
+![Kiosk](project/screenshots/patient-kiosk.png)
 
 ---
 
 ## Medicine Checker
 
-![Medicine](screenshots/medicine-checker.png)
+![Medicine](project/screenshots/medicine-checker.png)
 
 ---
 
 ## Bed Occupancy
 
-![Beds](screenshots/bed-occupancy.png)
+![Beds](project/screenshots/bed-occupancy.png)
 
 ---
 
 ## Sign Up
 
-![Signup](screenshots/sign-up-page.png)
+![Signup](project/screenshots/sign-up-page.png)
 
 ---
 
