@@ -1,140 +1,245 @@
-# MediCare — Hospital Management System
+# 🏥 Smart Hospital Management System
 
-A modern, full-featured Hospital Management Dashboard built as a professional portfolio project. Manage patients, appointments, bed occupancy, and hospital operations with a clean, responsive UI.
+A full-stack Hospital Management System developed using **React, TypeScript, Vite, Tailwind CSS, and Supabase**. The application helps hospitals efficiently manage patients, doctors, beds, medicines, reports, and hospital resources through a modern dashboard.
 
-![Dashboard Preview](./docs/screenshots/dashboard.png)
+---
 
-## Live Demo
+# 🚀 Live Demo
 
-> **[Live Demo](#)** — Deploy to Vercel/Netlify and add your URL here
+🔗 **Website:** https://smart-hospital-management-system-livid.vercel.app
 
-## Features
+---
 
-### Dashboard
-- Analytics cards: Total Patients, Active, Discharged, Critical, Doctors, Today's Appointments
-- Interactive charts (Recharts): Patients by Department, Monthly Admissions, Status Distribution
-- Real-time bed occupancy management
+# 💻 GitHub Repository
 
-### Patient Management
-- Full CRUD with validated forms (name, age, gender, phone, email, blood group, address, department, doctor, appointment, priority, status)
-- Live search by name, phone, and email
-- Filters: department, priority, status, gender
-- Sorting: name, age, date added, priority
-- Redesigned table with avatars, badges, and actions
-- Dedicated patient detail page with medical history and notes
-- Delete confirmation modal
+🔗 https://github.com/ShreyaJaincodes/Smart-Hospital-Management-System
+
+---
+
+# 📖 Project Overview
+
+The Smart Hospital Management System is a responsive web application that digitizes hospital management tasks. It provides an easy-to-use dashboard for administrators, doctors, and hospital staff to monitor patient information, manage hospital resources, and generate reports.
+
+The project focuses on creating an intuitive UI with efficient backend integration using Supabase.
+
+---
+
+# ✨ Key Features
 
 ### Authentication
-- Supabase Auth: Login & Register pages
-- Protected dashboard routes
+
+- Secure Login
+- User Registration
+- Protected Routes
+
+### Dashboard
+
+- Hospital Statistics
+- Real-time Summary Cards
+- Quick Navigation
+- Responsive Layout
+
+### Patient Management
+
+- Add Patients
+- Edit Patient Details
+- Delete Patient Records
+- Search Patients
+- Filter Records
+
+### Doctor Management
+
+- Doctor Profiles
+- Department Information
+- Availability Status
+
+### Bed Management
+
+- Bed Occupancy Dashboard
+- Available Beds
+- Occupied Beds
+- Ward Information
+
+### Medicine Module
+
+- Medicine Information
+- Availability Status
+- Medicine Checker
 
 ### Reports
-- Export patient reports as PDF (filtered by department/status)
 
-### Settings
-- Profile, theme, notifications, and account settings
-- Complete dark/light mode support
+- Analytics Dashboard
+- Hospital Reports
+- Data Visualization
 
-### Additional Modules
-- Patient Scanner (sensor simulation)
-- Medicine Safety Checker
-- Data Privacy overview
-- Patient Kiosk (WhatsApp chat & voice assist)
+### Additional Features
 
-## Tech Stack
+- Patient QR Scanner
+- Self-Service Patient Kiosk
+- Dark UI Design
+- Responsive Mobile Layout
 
-| Category | Technology |
-|----------|------------|
-| Frontend | React 18, TypeScript, Vite |
-| Styling | Tailwind CSS |
-| Icons | React Icons, Lucide React |
-| Charts | Recharts |
-| Backend | Supabase (PostgreSQL + Auth) |
-| PDF Export | jsPDF + jspdf-autotable |
-| Notifications | React Hot Toast |
-| Routing | React Router v6 |
+---
 
-## Project Structure
+# 🛠 Tech Stack
+
+| Technology | Purpose |
+|------------|----------|
+| React | Frontend |
+| TypeScript | Programming Language |
+| Vite | Build Tool |
+| Tailwind CSS | Styling |
+| Supabase | Backend & Database |
+| React Router | Routing |
+| Lucide Icons | Icons |
+
+---
+
+# 📂 Folder Structure
 
 ```
-src/
-├── components/       # Reusable UI & feature components
-│   ├── ui/           # Button, Input, Modal, Badge, etc.
-│   ├── layout/       # Sidebar, TopNav
-│   ├── dashboard/    # Stats cards, charts
-│   └── patients/     # Form, table, filters
-├── pages/            # Route-level page components
-├── layouts/          # Dashboard & auth layouts
-├── hooks/            # useAuth, useTheme, usePatients, etc.
-├── services/         # Supabase API layer
-├── utils/            # Validation, formatters, constants
-└── types/            # TypeScript interfaces
+project
+│
+├── src
+│   ├── components
+│   ├── pages
+│   ├── layouts
+│   ├── services
+│   ├── hooks
+│   ├── utils
+│   └── types
+│
+├── screenshots
+├── supabase
+├── package.json
+└── README.md
 ```
 
-## Installation
+---
 
-### Prerequisites
-- Node.js 18+
-- A [Supabase](https://supabase.com) project
+# ⚙️ Installation
 
-### Setup
+Clone the repository
 
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd project
-   ```
+```bash
+git clone https://github.com/ShreyaJaincodes/Smart-Hospital-Management-System.git
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Open the project
 
-3. **Configure environment variables**
+```bash
+cd project
+```
 
-   Create a `.env` file in the `project` directory:
-   ```env
-   VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
+Install dependencies
 
-4. **Run database migrations**
+```bash
+npm install
+```
 
-   Apply the SQL migrations in `supabase/migrations/` via the Supabase SQL editor or CLI.
+Run locally
 
-5. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-6. **Build for production**
-   ```bash
-   npm run build
-   ```
+---
 
-## Screenshots
+# 📸 Screenshots
 
-| Dashboard | Patients |
-|-----------|----------|
-| ![Dashboard](./docs/screenshots/dashboard.png) | ![Patients](./docs/screenshots/patients.png) |
+## Login Page
 
-| Patient Detail | Reports |
-|----------------|---------|
-| ![Detail](./docs/screenshots/patient-detail.png) | ![Reports](./docs/screenshots/reports.png) |
+![Login](screenshots/log-in-page.png)
 
-> Add screenshots to `docs/screenshots/` after running the app locally.
+---
 
-## Future Enhancements
+## Dashboard
 
-- [ ] Real-time notifications with Supabase Realtime
-- [ ] Doctor schedule management
-- [ ] Appointment booking calendar
-- [ ] Role-based access control (admin, doctor, nurse)
-- [ ] Multi-language support
-- [ ] Email appointment reminders
-- [ ] Integration with lab results API
-- [ ] Mobile app with React Native
+![Dashboard](screenshots/dashboard.png)
 
-## License
+---
 
-MIT
+## Patient Monitoring
+
+![Monitoring](screenshots/monitoring-page.png)
+
+---
+
+## Doctor Profile
+
+![Doctor](screenshots/doctor-profile.png)
+
+---
+
+## Patient Scanner
+
+![Scanner](screenshots/patient-scanner.png)
+
+---
+
+## Patient Kiosk
+
+![Kiosk](screenshots/patient-kiosk.png)
+
+---
+
+## Medicine Checker
+
+![Medicine](screenshots/medicine-checker.png)
+
+---
+
+## Bed Occupancy
+
+![Beds](screenshots/bed-occupancy.png)
+
+---
+
+## Sign Up
+
+![Signup](screenshots/sign-up-page.png)
+
+---
+
+# 📊 Project Highlights
+
+- Modern Dashboard UI
+- Responsive Design
+- CRUD Operations
+- Authentication System
+- Database Integration
+- Analytics Dashboard
+- QR Code Scanner
+- Patient Kiosk
+- Hospital Resource Management
+- Scalable Folder Structure
+
+---
+
+# 🔮 Future Enhancements
+
+- Appointment Scheduling
+- Online Video Consultation
+- Billing & Payment Gateway
+- SMS Notifications
+- Email Notifications
+- AI Disease Prediction
+- PDF Report Generation
+- Role-Based Access Control
+- Multi-Hospital Support
+
+---
+
+# 👩‍💻 Author
+
+**Shreya Jain**
+
+B.Tech Computer Science Engineering Student
+
+GitHub: https://github.com/ShreyaJaincodes
+
+---
+
+# 📄 License
+
+This project is created for educational and learning purposes.
