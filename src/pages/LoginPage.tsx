@@ -6,6 +6,9 @@ import { useAuth } from '../hooks/useAuth';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 
+const DEMO_EMAIL = 'demo@medicare.com';
+const DEMO_PASSWORD = 'Demo@1234';
+
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,6 +36,11 @@ export default function LoginPage() {
     }
   };
 
+  const fillDemoCredentials = () => {
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+  };
+
   return (
     <div>
       <div className="mb-8 flex items-center gap-3 lg:hidden">
@@ -45,7 +53,23 @@ export default function LoginPage() {
       <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Welcome back</h2>
       <p className="mt-1 text-sm text-slate-500">Sign in to your hospital dashboard</p>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+      <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-900/20">
+        <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+          👋 Recruiter or reviewer? Try the live demo instantly:
+        </p>
+        <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
+          Email: {DEMO_EMAIL} &nbsp;|&nbsp; Password: {DEMO_PASSWORD}
+        </p>
+        <button
+          type="button"
+          onClick={fillDemoCredentials}
+          className="mt-3 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+        >
+          Use Demo Account
+        </button>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <Input
           id="email"
           label="Email"
