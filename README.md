@@ -6,7 +6,7 @@ A full-stack Hospital Management System developed using **React, TypeScript, Vit
 
 # 🚀 Live Demo
 
-🔗 **Website:** https://smart-hospital-management-system-livid.vercel.app
+🔗 **Website:** https://smart-hospital-management-system-a.vercel.app/
 
 ---
 
